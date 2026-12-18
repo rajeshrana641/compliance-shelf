@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Compliance shelf</title>
+<meta name="claude:search" content="A bookshop-style shelf of 18 EU and US business regulations (privacy, cyber, AI, packaging, supply chain) plus the India–EU trade deal, built for Indian exporters and IT/BPO vendors, with guides on CBAM and client security questionnaires; searchable, each shown as a book cover with a one-line plain-English definition. Clicking a book flips it to its back cover, where a short yes/no check tells you whether the law likely applies to your company, plus key dates, what you must do and what clients will ask. Like a compliance tracker or regulation library for small companies selling into Europe and the US.">
+<meta name="description" content="Plain-English guide to EU and US rules for Indian exporters and IT/BPO vendors: GDPR, NIS2, DORA, AI Act, CBAM, PPWR, Forced Labour, EUDR, CSDDD, India–EU trade deal. Check in seconds if a law applies to you.">
+<link rel="canonical" href="https://rajeshrana641.github.io/compliance-shelf/">
+<meta property="og:title" content="The compliance shelf: EU and US rules for Indian suppliers">
+<meta property="og:description" content="Flip a book, answer 2–3 questions, see if a law applies to you. Dates checked monthly against official sources.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rajeshrana641.github.io/compliance-shelf/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#16130f);--ink:light-dark(#1d1a16,#f1ece4);--mute:light-dark(#5d564c,#b9b0a3);--wood:light-dark(#8a5a32,#5e3c20);--woodlt:light-dark(#b07a4a,#7b5230);--paper:light-dark(#ffffff,#221d18);--line:light-dark(#e4ded3,#3a332b);--ok:light-dark(#1f7a4d,#5fd39a);--warn:light-dark(#a6530f,#f0a35a);--no:light-dark(#5d564c,#b9b0a3)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.05;margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit}
+.band{padding-block:clamp(24px,4vw,56px);padding-inline:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+
+<style>
+header{border-bottom:1px solid var(--line)}
+header .wrap{display:flex;flex-wrap:wrap;gap:12px 28px;align-items:end;justify-content:space-between}
+header h1{font-size:clamp(34px,5vw,52px);font-weight:800}
+header p{margin:10px 0 0;max-width:62ch;color:var(--mute)}
+header p.for{color:var(--ink);font-weight:600;font-size:17px}
+.meta{font-size:14px;color:var(--mute)}
+.meta b{color:var(--ink);font-weight:600}
+header .wrap.bar{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px;justify-content:flex-start;align-items:center}
+.chip{min-height:44px;padding:0 18px;border-radius:999px;border:1px solid var(--line);background:var(--paper);cursor:pointer;font-weight:500}
+.chip[aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.chip:focus-visible,.book:focus-visible,.yn button:focus-visible,.flipback:focus-visible{outline:3px solid #2f6fe4;outline-offset:3px}
+.sample{font-size:13px;color:var(--mute);margin-top:12px}
+header .wrap.tools{display:flex;flex-wrap:wrap;gap:12px 24px;align-items:end;justify-content:flex-start;margin-top:24px}
+.find{display:grid;gap:4px;font-size:14px;font-weight:600;flex:1 1 280px;max-width:460px}
+.find input{min-height:44px;font:16px Inter,system-ui,sans-serif;padding:0 14px;border-radius:10px;border:1px solid var(--line);background:var(--paper);color:var(--ink)}
+.find input:focus-visible{outline:3px solid #2f6fe4;outline-offset:2px}
+.sum{margin:0;font-size:15px}
+.sum b{font-family:Fraunces,Georgia,serif;font-size:22px}
+</style>
+<header class="band">
+  <div class="wrap">
+    <div>
+      <h1>The compliance shelf</h1>
+      <p class="for">Built for Indian exporters and IT/BPO vendors selling to Europe and the US. Useful for any supplier outside the EU.</p>
+      <p>EU and US rules that reach companies outside those markets, in plain English. Pick a book, flip it, and answer two or three questions to see if it applies to you.</p>
+    </div>
+    <div class="meta">Dates checked against official sources on <b>18 December 2026</b></div>
+  </div>
+  <div class="wrap tools">
+    <label class="find"><span>Find a law</span><input id="q" type="search" placeholder="e.g. AI, packaging, forced labour, invoices" autocomplete="off"></label>
+    <p class="sum" id="sum" aria-live="polite"></p>
+  </div>
+  <div class="wrap bar" role="group" aria-label="Filter books" id="filters"></div>
+  <div class="wrap sample">Plain-language summaries of 18 laws and the India–EU trade deal, not legal advice.</div>
+</header>
+
+<style>
+.shelfband{background:linear-gradient(var(--bg),var(--bg))}
+.shelf{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,268px),1fr));gap:34px 26px;padding-bottom:30px;border-bottom:16px solid var(--wood);box-shadow:0 10px 0 -2px var(--woodlt)}
+.slot{perspective:1400px;height:520px}
+.book{position:relative;width:100%;height:100%;transform-style:preserve-3d;transition:transform .7s cubic-bezier(.2,.7,.2,1);border:0;padding:0;background:none;text-align:left;cursor:pointer;display:block}
+.slot.on .book{transform:rotateY(180deg)}
+.face{position:absolute;inset:0;backface-visibility:hidden;-webkit-backface-visibility:hidden;border-radius:4px 12px 12px 4px;overflow:hidden}
+.front{background:var(--c);color:#fff;padding:26px 24px 24px 38px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;box-shadow:inset 12px 0 0 rgba(0,0,0,.22),inset 14px 0 0 rgba(255,255,255,.12),0 14px 22px -12px rgba(0,0,0,.55)}
+.front .tag{display:flex;gap:8px;flex-wrap:wrap;font-size:13px;font-weight:600}
+.front .tag span{background:rgba(255,255,255,.18);padding:4px 10px;border-radius:999px}
+.front h2{font-size:clamp(34px,3.4vw,42px);font-weight:800;margin-top:auto}
+.front .full{font-size:14px;opacity:.85;margin-top:6px}
+.front .def{font-size:17px;line-height:1.45;margin:18px 0 0;padding-top:16px;border-top:1px solid rgba(255,255,255,.35)}
+.front .cta{margin-top:20px;font-size:14px;font-weight:600;opacity:.9}
+.back{transform:rotateY(180deg);background:var(--paper);border:1px solid var(--line);border-left:12px solid var(--c);display:flex;flex-direction:column;cursor:default}
+.back .in{overflow-y:auto;padding:18px 18px 8px;flex:1}
+.back h3{font-size:22px;font-weight:800}
+.back h4{font-size:13px;margin:16px 0 6px;color:var(--mute);font-weight:600}
+.back ul{margin:0;padding-left:18px;font-size:14px}
+.back li{margin:3px 0}
+.q{font-size:14px;margin:8px 0 4px}
+.yn{display:flex;gap:6px}
+.yn button{min-height:44px;flex:1;border:1px solid var(--line);border-radius:8px;background:var(--bg);cursor:pointer;font-weight:600}
+.yn button[aria-pressed=true]{background:var(--c);border-color:var(--c);color:#fff}
+.verdict{margin-top:12px;padding:10px 12px;border-radius:8px;font-size:14px;font-weight:600;background:var(--bg);border:1px solid var(--line)}
+.verdict.ok{color:var(--ok);border-color:var(--ok)}
+.verdict.warn{color:var(--warn);border-color:var(--warn)}
+.dates li b{font-weight:600}
+.src{font-size:13px;margin-top:12px}
+.foot{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:10px 18px;border-top:1px solid var(--line);font-size:13px;color:var(--mute)}
+.flipback{min-height:44px;padding:0 16px;border-radius:8px;border:1px solid var(--line);background:var(--bg);cursor:pointer;font-weight:600;color:var(--ink)}
+.empty{grid-column:1/-1;color:var(--mute)}
+</style>
+<main class="band shelfband">
+  <div class="wrap shelf" id="shelf"></div>
+</main>
+
+<style>
+.guides h2{font-size:clamp(28px,3.6vw,40px);font-weight:800}
+.guides .lede{color:var(--mute);margin:8px 0 22px;max-width:62ch}
+.glist{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,420px),1fr));gap:20px}
+.guide{background:var(--paper);border:1px solid var(--line);border-top:8px solid var(--c);border-radius:10px;padding:20px 22px}
+.guide h3{font-size:24px;font-weight:800}
+.guide .who{font-size:14px;color:var(--mute);margin:6px 0 0}
+.guide h4{font-size:14px;margin:16px 0 6px;font-weight:600}
+.guide ul,.guide ol{margin:0;padding-left:20px;font-size:15px}
+.guide li{margin:4px 0}
+.guide details{margin-top:14px;border-top:1px solid var(--line);padding-top:10px}
+.guide summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}
+.guide summary::before{content:"+";font-weight:700;width:1.2em;color:var(--c)}
+.guide details[open] summary::before{content:"–"}
+.guide summary::-webkit-details-marker{display:none}
+.guide summary:focus-visible{outline:3px solid #2f6fe4;outline-offset:2px}
+.guide .src{font-size:13px;color:var(--mute);margin-top:12px}
+</style>
+<section class="band guides" id="guides">
+  <div class="wrap">
+    <h2>Guides for Indian suppliers</h2>
+    <p class="lede">Short answers to the questions EU buyers are sending right now, and the papers to keep ready.</p>
+    <div class="glist">
+
+      <article class="guide" style="--c:#4a4f57">
+        <h3>CBAM for steel and aluminium exporters</h3>
+        <p class="who">For Indian makers and traders of iron, steel, aluminium and fertilisers selling to the EU</p>
+        <h4>What changed</h4>
+        <ul>
+          <li>Since 1 January 2026, EU importers pay for the carbon emitted in making these goods, by buying CBAM certificates.</li>
+          <li>Your EU importer pays, not you. Importers under 50 tonnes a year are exempt.</li>
+          <li>The India–EU trade deal gave no CBAM exemption to India; both sides agreed a technical dialogue on it.</li>
+          <li>First yearly declaration and certificates for 2026 imports: due 30 September 2027.</li>
+        </ul>
+        <h4>What your buyer will ask you</h4>
+        <ul>
+          <li>Embedded emissions per tonne of each product you ship</li>
+          <li>Whether an accredited verifier has checked that data</li>
+          <li>Your production route and plant details</li>
+        </ul>
+        <details>
+          <summary>Evidence checklist to keep ready</summary>
+          <ol>
+            <li>Plant name, location and production route for each product</li>
+            <li>Yearly fuel, electricity and raw material use</li>
+            <li>Emissions per tonne, calculated per product</li>
+            <li>Verification report from an accredited verifier</li>
+            <li>Any carbon price already paid in India, with proof</li>
+          </ol>
+        </details>
+        <p class="src">Sources: <a href="https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en" target="_blank" rel="noopener">European Commission: CBAM</a> · <a href="https://www.spglobal.com/energy/en/news-research/latest-news/metals/012726-euindia-seal-largest-ever-trade-pact-automobile-tariffs-cut-protein-duties-retained" target="_blank" rel="noopener">S&amp;P Global: no CBAM exemption</a></p>
+      </article>
+
+      <article class="guide" style="--c:#0f6b78">
+        <h3>GDPR, NIS2 and DORA questions for IT and BPO vendors</h3>
+        <p class="who">For Indian IT services, BPO, SaaS and KPO firms with European clients</p>
+        <h4>Why you get these questions</h4>
+        <ul>
+          <li><b>GDPR:</b> if you handle personal data of people in the EU for a client, you act as their processor and must follow their instructions and protect the data.</li>
+          <li><b>NIS2:</b> covered EU companies must manage their suppliers' cybersecurity, so they pass checks down to you.</li>
+          <li><b>DORA:</b> EU banks, insurers and payment firms must add DORA clauses to contracts with tech providers: audit rights, security, exit plans.</li>
+        </ul>
+        <h4>What your client will ask you</h4>
+        <ul>
+          <li>Where is our data stored and who can access it?</li>
+          <li>How fast will you tell us about a security incident?</li>
+          <li>Which subcontractors touch our data or service?</li>
+          <li>Will you sign our data processing agreement and DORA addendum?</li>
+        </ul>
+        <details>
+          <summary>Evidence checklist to keep ready</summary>
+          <ol>
+            <li>ISO 27001 (or SOC 2) certificate and scope</li>
+            <li>Signed data processing agreement (DPA) template</li>
+            <li>Data-flow map: what data, where stored, who accesses it</li>
+            <li>Incident response plan: tell clients without undue delay, so they can meet their 24-hour (NIS2) and 72-hour (GDPR) deadlines</li>
+            <li>Subcontractor (sub-processor) list</li>
+            <li>Business continuity and exit plan</li>
+            <li>Latest penetration test summary</li>
+          </ol>
+        </details>
+        <p class="src">Sources: <a href="https://commission.europa.eu/law/law-topic/data-protection/rules-business-and-organisations/application-gdpr/who-does-data-protection-law-apply_en" target="_blank" rel="noopener">European Commission: GDPR scope</a> · <a href="https://www.mayerbrown.com/en/insights/publications/2025/01/cybersecurity-in-the-financial-sector-eus-digital-operational-resilience-act-takes-effect" target="_blank" rel="noopener">Mayer Brown: DORA and providers</a> · <a href="https://infinum.com/?p=19280775" target="_blank" rel="noopener">Infinum: NIS2 and suppliers</a></p>
+      </article>
+
+    </div>
+  </div>
+</section>
+
+<style>
+footer{border-top:1px solid var(--line);color:var(--mute);font-size:14px}
+footer p{margin:0 0 6px;max-width:80ch}
+</style>
+<footer class="band">
+  <div class="wrap">
+    <p>Each book is a plain-language summary checked against the official text and reliable legal sources. It is not legal advice; check the official source for your situation.</p>
+    <p>Dates change often (the EU has moved several deadlines). Every book shows the date it was last checked.</p>
+  </div>
+</footer>
+
+<script>
+{
+const laws=[
+{id:"gdpr",name:"GDPR",full:"General Data Protection Regulation",region:"EU",status:"In force",c:"#2747a8",
+ def:"The EU's rulebook for collecting and using personal data about people in the EU.",
+ dates:[["25 May 2018","Applies in full"]],
+ qs:["Do you offer goods or services (paid or free) to people in the EU?","Do you track the online behaviour of people in the EU (analytics, ads, profiling)?"],
+ rule:a=>a[0]||a[1]?["ok","Likely applies. Non-EU companies are covered when they offer goods or services to, or monitor, people in the EU."]:["no","Probably not, if neither is true. A website that can merely be opened from the EU is not enough on its own."],
+ dos:["Have a legal basis for each use of personal data","Publish a clear privacy notice","Handle access, correction and deletion requests","Report serious data breaches to the regulator within 72 hours","Appoint an EU representative if you have no EU office"],
+ asks:["Do you process personal data of our EU users or staff?","Where is the data stored and who can access it?","How do you report a breach to us?"],
+ fine:"Up to €20 million or 4% of global annual turnover, whichever is higher",
+ src:[["European Commission: who the law applies to","https://commission.europa.eu/law/law-topic/data-protection/rules-business-and-organisations/application-gdpr/who-does-data-protection-law-apply_en"],["Official text (EUR-Lex)","https://eur-lex.europa.eu/eli/reg/2016/679/oj"]]},
+{id:"aiact",name:"EU AI Act",full:"Regulation (EU) 2024/1689",region:"EU",status:"Phasing in",c:"#6a3fb5",
+ def:"Rules for building and using AI in the EU, stricter the riskier the use.",
+ dates:[["2 Feb 2025","Banned AI practices; staff AI-literacy duty"],["2 Aug 2025","General-purpose AI model rules"],["2 Aug 2026","Transparency rules, e.g. chatbots must say they are AI"],["2 Dec 2026","Labelling of deepfakes and synthetic media (moved from Aug 2026)"],["2 Dec 2027","High-risk uses such as hiring and credit scoring (moved from Aug 2026)"],["2 Aug 2028","AI built into regulated products like machinery or medical devices"]],
+ qs:["Do you sell or offer an AI product or AI feature to people or businesses in the EU?","Do people in the EU chat with your AI, or see AI-made images, audio or video from you?","Do you use AI to make decisions about people in the EU, such as hiring or credit?"],
+ rule:a=>a[2]?["warn","Likely applies, including high-risk duties from 2 December 2027 for uses like hiring or credit."]:a[0]||a[1]?["ok","Likely applies, at least the transparency and AI-literacy duties."]:["no","Probably not, if you neither offer nor use AI that reaches the EU."],
+ dos:["Keep a list of every AI tool you use and its risk level","Train staff who use AI (AI literacy)","Tell users when they are talking to a chatbot","Label AI-made images, audio and video","For high-risk uses: documentation, human oversight and testing"],
+ asks:["Which AI tools or models does your service use?","Is any of our data used to train AI?","Is there human review of AI-made decisions?"],
+ fine:"Up to €35 million or 7% of worldwide turnover for banned practices; up to €15 million or 3% for most other duties",
+ src:[["Official text (EUR-Lex)","https://eur-lex.europa.eu/eli/reg/2024/1689/oj"],["New deadlines after the Digital Omnibus (TechTarget)","https://www.techtarget.com/ai/news/366646620/EU-AI-Act-compliance-deadline-is-here-What-to-watch"]]},
+{id:"nis2",name:"NIS2",full:"Network and Information Security Directive 2",region:"EU",status:"In force",c:"#0f6b78",
+ def:"Cybersecurity duties for medium and large companies in key EU sectors, and their suppliers.",
+ dates:[["18 Oct 2024","Replaced the old NIS rules; each EU country writes its own law"]],
+ qs:["Do you operate in the EU in one of the 18 covered sectors (e.g. energy, transport, banking, health, digital infrastructure, managed IT services)?","Do you have 50+ employees or more than €10 million turnover?","Do you supply IT or other services to companies in those sectors?"],
+ rule:a=>a[0]&&a[1]?["warn","Likely directly in scope as an essential or important entity."]:a[2]?["ok","Likely affected indirectly: covered clients must manage their suppliers' security, so expect questionnaires and contract terms."]:["no","Probably not in scope."],
+ dos:["Run cyber risk management (policies, access control, backups, encryption)","Report significant incidents quickly; the first warning is due within 24 hours","Manage supply-chain security","Management must approve and oversee cyber measures"],
+ asks:["Do you have an incident response plan and how fast will you tell us?","Do you hold ISO 27001 or a similar certification?","Who are your own critical suppliers?"],
+ fine:"Up to €10 million or 2% of turnover (essential); €7 million or 1.4% (important)",
+ src:[["Belgian cyber agency: who NIS2 covers","https://ccb.belgium.be/en/publication/nis2-directive-whom-why"],["Official text (EUR-Lex)","https://eur-lex.europa.eu/eli/dir/2022/2555/oj"]]},
+{id:"dora",name:"DORA",full:"Digital Operational Resilience Act",region:"EU",status:"In force",c:"#9c2f3b",
+ def:"IT and cyber resilience rules for EU banks, insurers and other financial firms, and their tech providers.",
+ dates:[["17 Jan 2025","Applies in full, with no transition period"]],
+ qs:["Are you a financial firm in the EU (bank, insurer, payments, investment firm, crypto provider)?","Do you provide software, cloud or IT services to EU financial firms?"],
+ rule:a=>a[0]?["warn","Applies directly."]:a[1]?["ok","Applies to you indirectly through your client contracts. Providers named 'critical' by EU supervisors are overseen directly."]:["no","Probably not."],
+ dos:["Financial firms: ICT risk framework, incident reporting, resilience testing","Keep a register of all ICT providers and contracts","Providers: accept DORA contract clauses (audit rights, security, exit plans)","Expect vendor due diligence and ongoing monitoring"],
+ asks:["Will you accept our DORA contract addendum?","What is your exit and continuity plan?","Which subcontractors support our service?"],
+ fine:"Set by each country's financial supervisor",
+ src:[["ESMA: DORA overview","https://www.esma.europa.eu/digital-operational-resilience-act-dora"],["Official text (EUR-Lex)","https://eur-lex.europa.eu/eli/reg/2022/2554/oj"]]},
+{id:"eudr",name:"EUDR",full:"EU Deforestation Regulation",region:"EU",status:"Coming soon",c:"#3f6b2a",
+ def:"Products sold into the EU must not come from recently deforested land.",
+ dates:[["30 Dec 2026","Large and medium companies"],["30 Jun 2027","Micro and small companies (30 Dec 2026 if already under the EU Timber Regulation)"]],
+ qs:["Do you sell into, or export from, the EU products containing cattle, cocoa, coffee, oil palm, rubber, soya or wood?","Are you a large or medium-sized company?"],
+ rule:a=>a[0]&&a[1]?["warn","Likely applies from 30 December 2026."]:a[0]?["ok","Likely applies from 30 June 2027, with simpler duties for small primary producers."]:["no","Probably not."],
+ dos:["Map your products and suppliers back to the plot of land","Collect geolocation data from suppliers","File a due-diligence statement before placing goods on the EU market","Small primary producers: a one-off simplified declaration instead"],
+ asks:["Can you give plot-level geolocation for this batch?","Do you have a due-diligence statement reference number?"],
+ fine:"Up to 4% of annual EU turnover",
+ src:[["European Commission: EUDR dates","https://green-forum.ec.europa.eu/deforestation-regulation-implementation_en"],["EU trade portal: latest delay","https://trade.ec.europa.eu/access-to-markets/en/news/delay-until-december-2026-and-other-developments-implementation-eudr-regulation"]]},
+{id:"ccpa",name:"CCPA",full:"California Consumer Privacy Act",region:"US",status:"In force",c:"#b2551b",
+ def:"California's privacy law, giving residents control over data businesses collect about them.",
+ dates:[["In force","Since 2020; expanded by the CPRA"],["1 Jan 2027","Revenue threshold rises from $26,625,000 to $28,488,750"],["1 Apr 2028","First cybersecurity audits due for businesses over $100M revenue (later dates for smaller ones)"]],
+ qs:["Do you do business with people in California (no office needed)?","Is your worldwide annual revenue above $26.6 million ($28.5 million from 1 January 2027)?","Do you buy, sell or share data of 100,000+ California consumers or households?","Does half or more of your revenue come from selling or sharing personal data?"],
+ rule:a=>a[0]&&(a[1]||a[2]||a[3])?["ok","Likely applies. Worldwide revenue counts, not just California sales."]:["no","Probably not, unless your numbers change. The revenue threshold rises with inflation."],
+ dos:["Publish a privacy notice at the point of collection","Honour requests to know, delete and correct data","Offer a 'Do not sell or share my personal information' option","Bind service providers with CCPA contract terms"],
+ asks:["Are you a service provider under the CCPA, and will you sign the terms?","Do you sell or share any of our users' data?"],
+ fine:"Up to $2,849 per violation, or $8,547 if intentional or involving a known under-16 (amounts published 8 Dec 2026)",
+ src:[["California Privacy Protection Agency","https://cppa.ca.gov/"],["Thresholds explained (Jackson Lewis)","https://www.jacksonlewis.com/node/32222"],["2027 inflation update (PPC Land)","https://ppc.land/californias-privacy-fines-get-a-7-cost-of-living-raise/"]]},
+{id:"dataact",name:"EU Data Act",full:"Regulation (EU) 2023/2854",region:"EU",status:"Phasing in",c:"#1d5c9e",
+ def:"Users of connected devices get the right to access and share the data those devices create.",
+ dates:[["12 Sep 2025","Most rights and duties apply"],["12 Sep 2026","New connected products must give users access to their data by design"],["12 Jan 2027","Cloud providers must drop switching (egress) fees"],["12 Sep 2027","Unfair-terms rules extend to contracts signed before Sep 2025"]],
+ qs:["Do you make or sell connected (IoT) products, or apps that control them, to users in the EU?","Do you provide cloud or data-processing services to customers in the EU?"],
+ rule:a=>a[0]||a[1]?["ok","Likely applies, wherever your company is based. Non-EU companies in scope need an EU representative."]:["no","Probably not, unless you hold or use data from connected products."],
+ dos:["Let users access and share the data their device or app generates","Tell buyers before the sale what data the product collects","Cloud: make switching providers easy and remove egress fees","Protect EU data against unlawful foreign government access"],
+ asks:["What data does your product collect and how can we get it?","How do we switch away from your cloud service, and at what cost?"],
+ fine:"Set by each EU country",
+ src:[["Clifford Chance: Data Act now applies","https://www.cliffordchance.com/insights/resources/blogs/talking-tech/en/articles/2025/09/eu-data-act--a-new-era-for-data-sharing-has-begun.html"],["Official text (EUR-Lex)","https://eur-lex.europa.eu/eli/reg/2023/2854/oj"]]},
+{id:"cra",name:"Cyber Resilience Act",full:"Regulation (EU) 2024/2847",region:"EU",status:"Phasing in",c:"#2c5f5d",
+ def:"Security rules for software and connected hardware sold in the EU, for their whole life.",
+ dates:[["11 Sep 2026","Must report actively exploited vulnerabilities and severe incidents, even for products already on sale"],["11 Dec 2027","Main duties: secure design, vulnerability handling, conformity assessment"]],
+ qs:["Do you sell software or connected hardware in the EU?","Is it sold under your name or brand (you are the manufacturer)?"],
+ rule:a=>a[0]&&a[1]?["warn","Likely applies. Reporting duties are already live since 11 September 2026."]:a[0]?["ok","May apply through the brand owner or importer, who will ask you for security evidence."]:["no","Probably not."],
+ dos:["Send an early warning within 24 hours and a full report within 72 hours of an exploited vulnerability or severe incident","Use the EU single reporting platform","From Dec 2027: secure-by-design, a vulnerability handling process and a software bill of materials","Pass conformity assessment and carry the CE mark"],
+ asks:["Do you have a vulnerability disclosure policy?","Can you share a software bill of materials (SBOM)?","How long will you provide security updates?"],
+ fine:"Up to €15 million or 2.5% of worldwide turnover for reporting breaches; €10 million or 2% for others",
+ src:[["European Commission: reporting duties","https://digital-strategy.ec.europa.eu/en/policies/cra-reporting"],["Ireland's cyber centre: CRA overview","https://ncsc.gov.ie/cra/"]]},
+{id:"eaa",name:"Accessibility Act",full:"European Accessibility Act, Directive (EU) 2019/882",region:"EU",status:"In force",c:"#8a3c76",
+ def:"Websites, apps and devices sold to EU consumers must be usable by people with disabilities.",
+ dates:[["28 Jun 2025","Applies to covered products and services"],["28 Jun 2030","End of transition for some existing services"]],
+ qs:["Do you sell to consumers in the EU through a website or app (e-commerce, banking, e-books, transport tickets)?","Are you a micro-enterprise (under 10 staff and up to €2 million turnover) selling services only?"],
+ rule:a=>a[0]&&!a[1]?["ok","Likely applies, including to companies based outside the EU."]:a[0]&&a[1]?["no","Micro-enterprises providing services are exempt, though accessible sites still win more customers."]:["no","Probably not, if you don't sell to EU consumers."],
+ dos:["Make your website and app work with screen readers and keyboards","Add text alternatives, readable contrast and captions","Publish an accessibility statement","Test with real assistive technology"],
+ asks:["Does your platform meet EU accessibility requirements?","Do you have an accessibility statement or test report?"],
+ fine:"Set by each EU country",
+ src:[["Taylor Wessing: EAA overview","https://www.taylorwessing.com/en/insights-and-events/insights/2025/09/the-european-accessibility-act-a-win-win-piece-of-regulation"],["Official text (EUR-Lex)","https://eur-lex.europa.eu/eli/dir/2019/882/oj"]]},
+{id:"einv",name:"EU e-invoicing",full:"National B2B e-invoicing mandates",region:"EU",status:"Phasing in",c:"#4b5d16",
+ def:"Country by country, PDF invoices between businesses are being replaced by structured e-invoices.",
+ dates:[["1 Jan 2026","Belgium: all VAT-registered businesses"],["Feb to Apr 2026","Poland: KSeF for large taxpayers, then everyone"],["Sep 2026","France: all must receive; large firms must issue"],["1 Jan 2027","Germany: issuing required above €800,000 turnover; Poland: small taxpayers join"],["1 Sep 2027","France: small and micro firms must issue"],["1 Jan 2028","Germany: all businesses must issue"],["6 Oct 2027 / 2028","Spain: over €8 million turnover, then everyone"]],
+ qs:["Is your company VAT-registered in Belgium, Poland, France, Germany or Spain?","Do you invoice businesses in those countries?"],
+ rule:a=>a[0]&&a[1]?["warn","Likely applies on the dates for that country."]:a[1]?["ok","Check: mandates mainly cover businesses VAT-registered in that country, but your buyers may ask for structured invoices."]:["no","Probably not, for now."],
+ dos:["Find out which format each country needs (Peppol, KSeF, French platforms)","Make sure your invoicing software can issue and receive e-invoices","Check invoice data quality: errors can block delivery in Poland","Keep e-invoices for the legal retention period"],
+ asks:["Can you send invoices via Peppol?","What is your VAT registration in our country?"],
+ fine:"Set by each country; rejected invoices can also delay payment and VAT recovery",
+ src:[["Taxually: mandates by country","https://www.taxually.com/blog/e-invoicing-mandates-by-country-2026"],["Taxually: 2027 deadlines","https://www.taxually.com/blog/e-invoicing-deadlines-2027"]]},
+{id:"hipaa",name:"HIPAA",full:"Health Insurance Portability and Accountability Act",region:"US",status:"In force",c:"#0d7a6e",
+ def:"US rules that protect patients' health information, at hospitals, insurers and their vendors.",
+ dates:[["In force","Privacy, Security and Breach Notification Rules"],["19 Nov 2026","Privacy Rule update published, with changes to business associate agreements"],["July 2027","Planned final Security Rule overhaul (moved from May 2026)"]],
+ qs:["Are you a US healthcare provider, health plan or clearinghouse?","Do you create, receive, store or send US patient health data for one of them (e.g. billing, IT, transcription, cloud)?"],
+ rule:a=>a[0]?["warn","Applies directly: you are a covered entity."]:a[1]?["ok","Applies: you are a business associate, directly liable for the Security Rule."]:["no","Probably not."],
+ dos:["Sign a business associate agreement (BAA) before touching patient data","Run security safeguards and a risk analysis","Train staff in security awareness","Report breaches; patients must be told within 60 days of discovery"],
+ asks:["Will you sign our BAA?","When did you last do a HIPAA risk analysis?","Which subcontractors can access patient data?"],
+ fine:"Civil penalties per violation, enforced by HHS",
+ src:[["HHS: HIPAA rules","https://www.hhs.gov/hipaa/for-professionals/regulatory-initiatives/index.html"],["Security Rule delay (Fierce Healthcare)","https://www.fiercehealthcare.com/health-tech/feds-push-back-hipaa-security-rule-overhaul-july-2027?stream=top"]]},
+{id:"ftcsr",name:"FTC Safeguards Rule",full:"Gramm-Leach-Bliley Act Safeguards Rule",region:"US",status:"In force",c:"#5a4632",
+ def:"US non-bank financial businesses must run a security program and report breaches to the FTC.",
+ dates:[["2022","Detailed security program requirements"],["13 May 2024","Breach reporting to the FTC begins"]],
+ qs:["Are you a US non-bank financial business (e.g. mortgage broker, auto dealer, payday lender, tax preparer, money transmitter)?","Do you handle customer financial data on behalf of one?"],
+ rule:a=>a[0]?["warn","Likely applies directly."]:a[1]?["ok","Affected indirectly: covered firms must oversee their service providers, so expect security terms in contracts."]:["no","Probably not."],
+ dos:["Keep a written information security program with a named person in charge","Assess risks, encrypt customer data and use multi-factor authentication","Report a breach of unencrypted data of 500+ consumers to the FTC within 30 days","Oversee service providers"],
+ asks:["Do you encrypt our customers' data and use multi-factor authentication?","How fast will you tell us about a breach?"],
+ fine:"Enforced by the FTC; breach notices are published on its website",
+ src:[["FTC: breach reporting amendment","https://www.ftc.gov/news-events/news/press-releases/2023/10/FTCAmendsSafeguardsRuletoRequireNonBankingFinancialInstitutionstoReportDataSecurityBreaches"],["Hogan Lovells: effective date","https://www.hoganlovells.com/en/publications/ftc-amends-safeguards-rule-to-require-non-banking-financial-institutions-to-report-data-breaches"]]},
+{id:"ppwr",name:"Packaging Regulation",full:"Packaging and Packaging Waste Regulation (PPWR), (EU) 2025/40",region:"EU",status:"In force",c:"#7c4d12",
+ def:"One EU rulebook for all packaging: what it is made of, how it is labelled and who pays for recycling.",
+ dates:[["12 Aug 2026","Applies to all packaging sold in the EU, wherever it was made"],["12 Feb 2027","Each EU country must have its penalties in place"],["2027 to 2040","Recyclability, recycled-content and reuse targets phase in"]],
+ qs:["Do you sell packaging or packaged products into the EU, directly or through an importer?","Is the packaging made or branded by you (you are the manufacturer)?"],
+ rule:a=>a[0]&&a[1]?["warn","Likely applies directly: each packaging type needs a declaration of conformity."]:a[0]?["ok","Likely affects you: your EU importer or buyer must comply and will ask you for packaging data."]:["no","Probably not."],
+ dos:["Sign a declaration of conformity for each packaging type, backed by technical documents","Keep those documents (typically up to 10 years)","No PFAS above the limits in food-contact packaging","Register with each country's packaging (EPR) scheme before selling there"],
+ asks:["Can you give us the declaration of conformity for this packaging?","What materials is it made of, and is it PFAS-free?","How much recycled content does it have?"],
+ fine:"Set by each EU country",
+ src:[["Official text (EUR-Lex)","https://eur-lex.europa.eu/eli/reg/2025/40/oj"],["Osborne Clarke: what changed on 12 August","https://www.osborneclarke.com/insights/packaging-regulation-set-transform-eu-market-access-businesses-august"]]},
+{id:"espr",name:"Ecodesign Regulation",full:"Ecodesign for Sustainable Products Regulation (ESPR), (EU) 2024/1781",region:"EU",status:"Phasing in",c:"#1f6e8c",
+ def:"Products sold in the EU must last longer, be repairable and recyclable, and carry a digital product passport over time.",
+ dates:[["18 Jul 2024","All sellers must try to avoid destroying unsold goods"],["19 Jul 2026","Large companies may not destroy unsold clothes, accessories or footwear"],["19 Jul 2030","The same ban for medium-sized companies"],["Later","Product rules and digital passports, group by group: steel, textiles, tyres, aluminium, furniture, mattresses"]],
+ qs:["Do you sell consumer products in the EU, especially clothing, footwear or textiles?","Are you a large company?"],
+ rule:a=>a[0]&&a[1]?["warn","The ban on destroying unsold clothing and footwear already applies to you, plus yearly disclosures."]:a[0]?["ok","Product rules will reach you as your product group is regulated; buyers will ask for product data. Micro and small firms are exempt from the destruction ban."]:["no","Probably not."],
+ dos:["Large firms: stop destroying unsold clothing, accessories and footwear","Large firms: publish each year how much unsold stock you discard","Collect product data (materials, recycled content, repair information) for the coming digital passport"],
+ asks:["Can you share material and recycled-content data for this product?","Are spare parts and repair instructions available?"],
+ fine:"Set by each EU country",
+ src:[["Cooley: ESPR in brief","https://products.cooley.com/2026/05/07/bitesize-ecodesign-for-sustainable-products-regulation/"],["EU: unsold clothes rules","https://transition-pathways.europa.eu/textiles/news/new-rules-stop-destruction-unsold-clothes-and-shoes-enter-application-fostering-eu"]]},
+{id:"batt",name:"Batteries Regulation",full:"Regulation (EU) 2023/1542",region:"EU",status:"Phasing in",c:"#8a6100",
+ def:"Rules for every battery sold in the EU, from where its raw materials come from to how it is recycled.",
+ dates:[["18 Feb 2024","Regulation applies"],["18 Feb 2027","QR code on all batteries; digital passport for EV and large industrial batteries; phone-type batteries must be user-removable"],["18 Aug 2027","Supply-chain due diligence (moved from Aug 2025)"]],
+ qs:["Do you sell batteries, or products with batteries inside, in the EU?","Is your turnover above €40 million?","Do you supply cobalt, lithium or natural graphite to battery makers?"],
+ rule:a=>a[0]&&a[1]?["warn","Likely applies, including supply-chain due diligence from 18 August 2027."]:a[0]?["ok","Likely applies for labelling, QR codes and removability; companies under €40 million are exempt from due diligence."]:a[2]?["ok","Affected indirectly: battery makers must check where their raw materials come from and will ask you."]:["no","Probably not."],
+ dos:["Add the QR code and labels from February 2027","Design portable batteries so users can remove them","Join take-back and recycling schemes","Over €40 million: a due-diligence policy checked by an approved body"],
+ asks:["Where do the cobalt, lithium or graphite in this battery come from?","What is the battery's carbon footprint?"],
+ fine:"Set by each EU country",
+ src:[["Baker McKenzie: Batteries Regulation","https://www.bakermckenzie.com/en/insights/eu-sustainable-batteries-regulation"],["CMS: where are we now","https://cms.law/en/gbr/legal-updates/eu-sustainable-batteries-regulation-where-are-we-now"]]},
+{id:"flr",name:"Forced Labour Regulation",full:"Regulation (EU) 2024/3015",region:"EU",status:"Coming soon",c:"#7a2848",
+ def:"From December 2027, products made with forced labour cannot be sold in, or exported from, the EU.",
+ dates:[["30 Jun 2026","EU help package and single portal launched; preparation period"],["14 Dec 2027","Ban applies to every product, company size and sector"]],
+ qs:["Do you sell products in the EU or export from it?","Do you supply parts or materials to companies that sell in the EU?"],
+ rule:a=>a[0]?["warn","Applies from 14 December 2027, whatever your size, including goods made before that date."]:a[1]?["ok","Affected indirectly: your buyers must show products are free of forced labour and will ask you for evidence."]:["no","Probably not."],
+ dos:["Map your supply chain down to raw materials","Check suppliers for forced-labour risk, including indirect suppliers","Keep evidence: audits, certificates, supplier declarations","Have a plan to fix problems or leave a supplier"],
+ asks:["Where does each component come from?","Do you have a forced-labour policy and recent audits?"],
+ fine:"Products can be banned from the EU market; penalties set by each EU country",
+ src:[["European Commission: Forced Labour Regulation","https://single-market-economy.ec.europa.eu/single-market/goods/forced-labour-regulation_en"],["Morgan Lewis: what companies need to know","https://www.morganlewis.com/pubs/2026/11/new-european-regulation-on-forced-labour-what-companies-need-to-know"]]},
+{id:"cbam",name:"CBAM",full:"Carbon Border Adjustment Mechanism",region:"EU",status:"In force",c:"#4a4f57",
+ def:"A carbon charge on imports such as iron, steel, aluminium and fertilisers, based on the emissions from making them.",
+ dates:[["1 Jan 2026","Definitive phase: importers pay for embedded emissions"],["31 Mar 2026","Deadline to apply for authorised declarant status"],["30 Sep 2027","First yearly declaration and certificates due, for 2026 imports"],["2034","Fully phased in"]],
+ qs:["Do you import iron, steel, aluminium or fertilisers into the EU, over 50 tonnes a year?","Do you make or export these goods to EU buyers?"],
+ rule:a=>a[0]?["warn","Applies: you need authorised declarant status, certificates and a yearly declaration."]:a[1]?["ok","Affected indirectly: your EU importer must report the emissions in your goods and will ask you for verified data."]:["no","Probably not. Importers under 50 tonnes a year are exempt."],
+ dos:["Importers: register as an authorised CBAM declarant","Importers: buy and surrender certificates for embedded emissions","Producers: measure emissions per product","Producers: have actual emissions checked by an accredited verifier"],
+ asks:["What are the embedded emissions per tonne of this product?","Has an accredited verifier checked the data?"],
+ fine:"Penalties for importing without authorisation or not surrendering enough certificates",
+ src:[["European Commission: CBAM","https://taxation-customs.ec.europa.eu/carbon-border-adjustment-mechanism_en"],["EU trade portal: definitive period","https://trade.ec.europa.eu/access-to-markets/en/news/start-definitive-period-cbam-eu"]]},
+{id:"csddd",name:"CSDDD",full:"Corporate Sustainability Due Diligence Directive",region:"EU",status:"Coming soon",c:"#2e6b3a",
+ def:"The largest companies must find and fix human-rights and environmental harm in their supply chains.",
+ dates:[["18 Mar 2026","Omnibus changes in force: scope cut sharply"],["26 Jul 2028","EU countries must have written it into national law"],["Jul 2029","Applies to in-scope companies"]],
+ qs:["Does your group have over 5,000 employees and over €1.5 billion turnover?","Do you supply very large companies that sell in the EU?"],
+ rule:a=>a[0]?["warn","Likely applies from July 2029."]:a[1]?["ok","Affected indirectly: large buyers will push due-diligence questions and contract terms onto you."]:["no","Probably not."],
+ dos:["Map human-rights and environmental risks in the supply chain","Prevent and fix harm found","Offer a way for people to raise complaints","Use supplier codes of conduct and checks"],
+ asks:["Do you have a human-rights policy and supplier code of conduct?","How do you check your own suppliers?"],
+ fine:"Set by each EU country",
+ src:[["Clifford Chance: final Omnibus changes","https://www.cliffordchance.com/insights/resources/blogs/business-and-human-rights-insights/2026/02/omnibus-i-the-european-union-concludes-csddd-and-csrd-reforms.html"],["Morrison Foerster: what the deal means","https://mofo.com/resources/insights/251222-eu-sustainability-omnibus-i-detailed-omnibus"]]},
+{id:"fta",name:"India–EU trade deal",full:"EU–India Free Trade Agreement",region:"EU–India",status:"Coming soon",c:"#c2410c",
+ def:"Lower or zero EU import duty on most Indian goods, once the deal is in force and your goods meet the origin rules.",
+ dates:[["27 Jan 2026","Negotiations concluded"],["9 Dec 2026","EU Council approved signing and provisional application"],["16 Dec 2026","Signing planned in Brussels"],["2027 (expected)","Entry into force, after European Parliament consent and India's ratification"]],
+ qs:["Do you export goods made in India to the EU?","Are they made or substantially processed in India (not just repacked)?"],
+ rule:a=>a[0]&&a[1]?["ok","You may pay lower or zero EU duty once the deal is in force, if you prove origin. EU rules like CBAM, PPWR and forced labour still apply."]:a[0]?["warn","Duty benefits need goods significantly processed in India; repacked or lightly processed goods may not qualify."]:["no","No direct goods benefit; services and professional mobility chapters may still matter."],
+ dos:["Check your product's code in the tariff schedule and when its duty falls","Check the product-specific origin rule for your goods","Keep records to self-certify origin with a statement on origin","Remember: no CBAM exemption for India in the deal"],
+ asks:["Can you give a statement on origin for this shipment?","Do you have supplier declarations for the materials used?"],
+ fine:"Not a penalty law: you only get the lower duty if origin rules are met",
+ src:[["European Commission: EU–India agreement","https://commission.europa.eu/topics/trade/eu-india-trade-agreement_en"],["Ministry of Commerce: factsheet","https://www.commerce.gov.in/wp-content/uploads/2026/01/Factsheet-on-India-EU-trade-deal-27.1.2026.pdf"]]}
+];
+
+const st=(window.claude?.hot?.data)||{f:"All",on:{},ans:{}};
+st.on=st.on||{};st.ans=st.ans||{};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const filters=["All","EU","US","EU–India","In force","Coming soon","Phasing in"];
+const fEl=document.getElementById("filters"),sEl=document.getElementById("shelf");
+
+const drawFilters=()=>{fEl.innerHTML=filters.map(f=>`<button class="chip" data-f="${esc(f)}" aria-pressed="${st.f===f}">${esc(f)}</button>`).join("")};
+
+const verdict=l=>{const a=st.ans[l.id]||{};const n=l.qs.length;let k=0;for(let i=0;i<n;i++)if(a[i]!==undefined)k++;
+ if(!k)return`<div class="verdict">Answer the questions to see a result.</div>`;
+ const v=l.rule(l.qs.map((_,i)=>a[i]===true));
+ return`<div class="verdict ${v[0]==="no"?"":v[0]}">${esc(v[1])}</div>`};
+
+const card=l=>{const a=st.ans[l.id]||{};const on=!!st.on[l.id];return`
+<div class="slot${on?" on":""}" style="--c:${l.c}" data-id="${l.id}">
+ <div class="book">
+  <button class="face front" data-flip="${l.id}" aria-label="${esc(l.name)}: flip to check if it applies to you" aria-hidden="${on}" tabindex="${on?-1:0}">
+   <span class="tag"><span>${esc(l.region)}</span><span>${esc(l.status)}</span></span>
+   <h2>${esc(l.name)}</h2>
+   <span class="full">${esc(l.full)}</span>
+   <span class="def">${esc(l.def)}</span>
+   <span class="cta">Tap to check if it applies to you</span>
+  </button>
+  <div class="face back" aria-hidden="${!on}">
+   <div class="in">
+    <h3>Does ${esc(l.name)} apply to you?</h3>
+    ${l.qs.map((q,i)=>`<p class="q">${esc(q)}</p><div class="yn" role="group" aria-label="${esc(q)}">
+      <button data-a="${l.id}|${i}|1" aria-pressed="${a[i]===true}" tabindex="${on?0:-1}">Yes</button>
+      <button data-a="${l.id}|${i}|0" aria-pressed="${a[i]===false}" tabindex="${on?0:-1}">No</button></div>`).join("")}
+    ${verdict(l)}
+    <h4>Key dates</h4><ul class="dates">${l.dates.map(d=>`<li><b>${esc(d[0])}:</b> ${esc(d[1])}</li>`).join("")}</ul>
+    <h4>What you must do</h4><ul>${l.dos.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
+    <h4>What a client will ask you</h4><ul>${l.asks.map(d=>`<li>${esc(d)}</li>`).join("")}</ul>
+    <h4>Maximum fine</h4><ul><li>${esc(l.fine)}</li></ul>
+    <p class="src">Sources: ${l.src.map(s=>`<a href="${esc(s[1])}" target="_blank" rel="noopener" tabindex="${on?0:-1}">${esc(s[0])}</a>`).join(" · ")}</p>
+   </div>
+   <div class="foot"><span>Checked 18 Dec 2026</span><button class="flipback" data-flip="${l.id}" tabindex="${on?0:-1}">Flip back</button></div>
+  </div>
+ </div>
+</div>`};
+
+const qEl=document.getElementById("q"),sumEl=document.getElementById("sum");
+const text=l=>[l.name,l.full,l.def,l.region,l.status,...l.dos,...l.qs].join(" ").toLowerCase();
+const match=l=>(st.f==="All"||l.region===st.f||l.status===st.f)&&(!st.q||text(l).includes(st.q.toLowerCase()));
+const summary=()=>{let yes=0,done=0;laws.forEach(l=>{const a=st.ans[l.id]||{};if(!Object.keys(a).length)return;done++;const v=l.rule(l.qs.map((_,i)=>a[i]===true));if(v[0]!=="no")yes++});
+ sumEl.innerHTML=done?`<b>${yes}</b> of the ${done} laws you've checked likely affect you.`:`Flip a book and answer its questions to build your list.`};
+const draw=()=>{drawFilters();summary();const list=laws.filter(match);sEl.innerHTML=list.length?list.map(card).join(""):`<p class="empty">No books on this shelf yet.</p>`};
+const redrawOne=id=>{const l=laws.find(x=>x.id===id);const el=sEl.querySelector(`[data-id="${id}"]`);if(!l||!el)return;const t=document.createElement("div");t.innerHTML=card(l).trim();el.replaceWith(t.firstElementChild)};
+
+fEl.addEventListener("click",e=>{const b=e.target.closest("[data-f]");if(!b)return;st.f=b.dataset.f;draw()});
+sEl.addEventListener("click",e=>{
+ const f=e.target.closest("[data-flip]");
+ if(f){const id=f.dataset.flip;st.on[id]=!st.on[id];const slot=f.closest(".slot");slot.classList.toggle("on",st.on[id]);
+  setTimeout(()=>{redrawOne(id);const s=sEl.querySelector(`[data-id="${id}"]`);(st.on[id]?s.querySelector(".yn button"):s.querySelector(".front"))?.focus({preventScroll:true})},450);return}
+ const b=e.target.closest("[data-a]");
+ if(b){const [id,i,v]=b.dataset.a.split("|");st.ans[id]=st.ans[id]||{};st.ans[id][i]=v==="1";
+  const slot=b.closest(".slot");const l=laws.find(x=>x.id===id);
+  slot.querySelectorAll(`[data-a^="${id}|${i}|"]`).forEach(x=>x.setAttribute("aria-pressed",x.dataset.a===`${id}|${i}|${v}`));
+  const old=slot.querySelector(".verdict");const t=document.createElement("div");t.innerHTML=verdict(l);old.replaceWith(t.firstElementChild);summary()}
+});
+qEl.value=st.q||"";
+qEl.addEventListener("input",()=>{st.q=qEl.value.trim();const list=laws.filter(match);sEl.innerHTML=list.length?list.map(card).join(""):`<p class="empty">No law matches "${esc(st.q)}". Try another word.</p>`});
+
+addEventListener("claude:export",e=>e.detail.setRows("#shelf",laws.map(l=>({Law:l.name,"Full name":l.full,Region:l.region,Status:l.status,Definition:l.def,"Key dates":l.dates.map(d=>d[0]+": "+d[1]).join("; "),"What you must do":l.dos.join("; "),"Client questions":l.asks.join("; "),"Maximum fine":l.fine,Sources:l.src.map(s=>s[0]+" "+s[1]).join("; ")}))));
+window.claude?.hot?.snapshot?.(()=>st);
+draw();
+}
+</script>
+</body>
+</html>
