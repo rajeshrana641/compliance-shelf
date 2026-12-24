@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>EU outsourcing rules made simple: DORA, EBA and CSSF</title>
+<meta name="description" content="DORA, the EBA third-party risk guidelines and CSSF 22/806 in plain English. Answer four questions to see which rule applies, what to record and what to do.">
+<link rel="canonical" href="https://rajeshrana641.github.io/compliance-shelf/outsourcing-rules/">
+<meta property="og:title" content="EU outsourcing rules made simple">
+<meta property="og:description" content="Which rule applies to your supplier: DORA, EBA or CSSF 22/806? Four questions, plain English.">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://rajeshrana641.github.io/compliance-shelf/outsourcing-rules/">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,800&family=Inter:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fbfaf7,#16130f);--ink:light-dark(#1d1a16,#f1ece4);--mute:light-dark(#5d564c,#b9b0a3);--paper:light-dark(#fff,#221d18);--line:light-dark(#ddd5c6,#3f372e);--dora:light-dark(#9c2f3b,#f08c97);--eba:light-dark(#1f5f8b,#7fc1ee);--cssf:light-dark(#2c6b4a,#7fd3a6);--wood:light-dark(#8a5a32,#5e3c20)}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:20px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fraunces,Georgia,serif;line-height:1.1;margin:0;text-wrap:balance}
+h1{font-size:clamp(34px,5vw,52px);font-weight:800}h2{font-size:clamp(26px,3.4vw,36px)}h3{font-size:22px}
+p,ul,ol,dl,dd{margin:0}ul,ol{padding-left:1.2em}li{margin-block:5px}a{color:inherit;text-underline-offset:3px}
+.wrap{max-width:1080px;margin:0 auto;padding-inline:max(4vw,16px)}
+section,header{padding-block:clamp(30px,4.5vw,60px)}
+.mute{color:var(--mute)}
+:focus-visible{outline:3px solid #2f6fe4;outline-offset:3px}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+<style>
+header p{max-width:62ch;margin-top:14px}
+.back{display:inline-block;padding-block:8px;margin-bottom:18px}
+.tool{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);margin-top:30px;border:1px solid var(--line);border-radius:4px 14px 14px 4px;background:var(--paper);overflow:hidden;border-left:14px solid var(--wood)}
+.tool form,.res{padding:clamp(18px,2.6vw,30px)}
+.res{border-left:1px solid var(--line)}
+fieldset{border:0;padding:0;margin:0 0 20px}legend{font-weight:600;padding:0;margin-bottom:8px}
+.op{display:flex;flex-wrap:wrap;gap:8px}
+.op label{position:relative;display:block}
+.op input{position:absolute;opacity:0;inset:0;width:100%;height:100%;cursor:pointer;margin:0}
+.op span{display:flex;align-items:center;min-height:44px;padding:6px 14px;border:1px solid var(--mute);border-radius:8px;font-size:16px;line-height:1.3}
+.op input:checked+span{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+.op input:focus-visible+span{outline:3px solid #2f6fe4;outline-offset:2px}
+.res h2{font-size:26px}.res p{margin-top:10px}.res h3{font-size:18px;margin-top:20px}
+.tag{font-weight:600}
+@media(max-width:760px){.tool{grid-template-columns:minmax(0,1fr)}.res{border-left:0;border-top:1px solid var(--line)}}
+</style>
+<header><div class="wrap">
+<a class="back" href="../">Back to the compliance shelf</a>
+<h1>EU outsourcing rules made simple</h1>
+<p>When a financial firm in Europe pays another company to do work for it, regulators want to know who that company is, what could go wrong, and how the firm would cope. Three sets of rules cover this. Answer four questions to see which one fits.</p>
+<div class="tool">
+<form id="f" onsubmit="return false">
+<fieldset><legend>1. Which firm is buying the service?</legend><div class="op" id="q-firm"></div></fieldset>
+<fieldset><legend>2. Is it supervised in Luxembourg?</legend><div class="op" id="q-lux"></div></fieldset>
+<fieldset><legend>3. What is the service?</legend><div class="op" id="q-svc"></div></fieldset>
+<fieldset><legend>4. If it failed, would it seriously hurt clients, finances or the licence?</legend><div class="op" id="q-crit"></div></fieldset>
+</form>
+<div class="res" id="res" role="status"></div>
+</div>
+<p class="mute">A guide to where to look first, not legal advice. The firm's licence decides the final answer.</p>
+</div></header>
+<main>
+<style>
+.rules{background:var(--paper);border-block:1px solid var(--line)}
+.rule{display:grid;grid-template-columns:minmax(0,300px) minmax(0,1fr);gap:16px 44px;padding-block:34px;border-top:1px solid var(--line)}
+.rule:first-of-type{border-top:0}
+.rule h3{font-size:34px;font-weight:800}.rule h4{margin:18px 0 4px;font-size:17px}.rule h4:first-child{margin-top:0}
+.rule .p{margin-top:8px}
+@media(max-width:760px){.rule{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section class="rules"><div class="wrap"><h2>The three rules</h2>
+<article class="rule"><div><h3 style="color:var(--dora)">DORA</h3><p class="p">An EU law about <b>technology</b> in finance: cloud, software, data, IT support. It has applied since 17 January 2025.</p></div>
+<div><h4>What it asks you to tell the regulator</h4><ul><li>Every technology supplier contract, in one register, sent each year</li><li>Plans to use technology for something critical, in good time</li></ul>
+<h4>How to do it</h4><ol><li>List every technology contract, including ones with companies in your own group.</li><li>Mark the ones that support something critical.</li><li>Check the contract covers security, audit rights and leaving.</li><li>Write down how you would leave each critical supplier.</li></ol>
+<h4>Next date</h4><p>In Luxembourg, registers go in from <b>18 January to 31 March 2027</b>. They must show contracts in place on 31 December 2026.</p></div></article>
+<article class="rule"><div><h3 style="color:var(--eba)">EBA guidelines</h3><p class="p">EU guidance for banks, payment firms and some others on suppliers that are <b>not technology</b>: payroll, call centres, back-office work.</p></div>
+<div><h4>What changed</h4><p>A new version came out on 18 September 2026. The old one covered only outsourcing. The new one covers wider third-party arrangements.</p>
+<h4>What it asks you to record</h4><ul><li>A register of these suppliers. It can be combined with the DORA one.</li><li>Why each one is, or is not, critical</li></ul>
+<h4>How to do it</h4><ol><li>Check the supplier before signing: track record, location and its own supply chain.</li><li>For critical work, agree service levels, audit rights, backup plans and an exit.</li><li>Give one senior person responsibility for watching all of it.</li></ol>
+<h4>Next date</h4><p>The start date is <b>not set yet</b>. Until then, the 2019 version stays in place. Critical contracts then get two years to catch up.</p></div></article>
+<article class="rule"><div><h3 style="color:var(--cssf)">CSSF 22/806</h3><p class="p"><b>Luxembourg's</b> own outsourcing rules, from its financial regulator, the CSSF. Many investment funds are based there, so this one comes up often.</p></div>
+<div><h4>What it asks you to tell the regulator</h4><ul><li>Any plan to outsource something critical, <b>at least three months before</b> it starts</li><li>One month is enough if the supplier is a Luxembourg support firm supervised by the CSSF</li><li>A late notice, or one on the wrong form, counts as no notice at all</li></ul>
+<h4>How to do it</h4><ol><li>Decide if the work is critical, and write down why.</li><li>Check the supplier's reputation, skills, finances and data protection.</li><li>Send the CSSF form in time.</li><li>Keep the register, and a tested exit plan for critical work.</li></ol>
+<h4>Easy to miss</h4><p>Work done by <b>another company in the same group</b> follows the same rules. You still need a good reason to choose it, and you still have to check it.</p></div></article>
+</div></section>
+<style>
+.rec{margin-top:24px;border:1px solid var(--line);background:var(--paper);border-radius:10px;overflow:hidden}
+.rec div{display:grid;grid-template-columns:minmax(0,230px) minmax(0,1fr) minmax(0,1.1fr);gap:4px 24px;padding:13px 20px;border-top:1px solid var(--line)}
+.rec div:first-child{border-top:0}.rec dt{font-weight:600}.rec dd+dd{color:var(--mute)}
+@media(max-width:700px){.rec div{grid-template-columns:minmax(0,1fr)}}
+</style>
+<section><div class="wrap"><h2>What one line in the register looks like</h2><p class="mute" style="margin-top:10px">A made-up example, with the reason each item is asked for.</p>
+<dl class="rec" id="rec"></dl></div></section>
+<style>
+.steps{list-style:none;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,225px),1fr));gap:26px 30px;margin-top:26px}
+.steps li{border-top:5px solid var(--wood);padding-top:14px;margin:0}.steps p{margin-top:6px;color:var(--mute)}
+</style>
+<section class="rules"><div class="wrap"><h2>The whole job in four steps</h2>
+<ol class="steps"><li><h3>Before signing</h3><p>What does the service do, and what if it stops? Check the supplier. Decide if it is critical.</p></li><li><h3>Before it starts</h3><p>Put the right terms in the contract. Tell the regulator if you must. Add it to the register.</p></li><li><h3>While it runs</h3><p>Watch performance and news. Check again when something changes. Report problems upwards.</p></li><li><h3>When it ends</h3><p>Move the work, get the data back, have it deleted, and update the register.</p></li></ol></div></section>
+<section><div class="wrap"><h2>Sources</h2><ul style="margin-top:14px">
+<li><a href="https://eur-lex.europa.eu/eli/reg/2022/2554/oj">DORA, official text (EUR-Lex)</a></li>
+<li><a href="https://www.cssf.lu/en/2026/12/dora-submission-timeframe-for-register-of-information-edesk-portal-open-as-of-18-january-2027/">CSSF: 2027 dates for the DORA register</a></li>
+<li><a href="https://www.cssf.lu/wp-content/uploads/cssf22_806eng.pdf">CSSF circular 22/806 (PDF)</a></li>
+<li><a href="https://www.arthurcox.com/knowledge/final-eba-guidelines-on-the-sound-management-of-third-party-risk-what-financial-entities-need-to-know/">Arthur Cox: the 2026 EBA guidelines</a></li>
+<li><a href="https://www.freshfields.com/en/our-thinking/blogs/risk-and-compliance/from-outsourcing-to-third-party-risk-the-ebas-new-guidelines-and-what-they-mean-102o349">Freshfields: what the EBA guidelines mean in practice</a></li>
+<li><a href="https://www.esma.europa.eu/publications-data/questions-answers/2447">ESMA: DORA and fund managers</a></li></ul>
+<p class="mute" style="margin-top:16px">Checked on 24 December 2026. Plain-language summary, not legal advice.</p></div></section>
+</main>
+<script>
+{
+const $=i=>document.getElementById(i);
+const Q={firm:[['bank','Bank, payment or investment firm'],['fund','Fund manager'],['pfs','Luxembourg support or specialised firm (PFS)'],['sup','I am the supplier']],lux:[['y','Yes'],['n','No']],svc:[['tech','Technology'],['non','Not technology'],['one','A one-off purchase']],crit:[['y','Yes'],['n','No'],['u','Not sure']]};
+const S={firm:'bank',lux:'y',svc:'non',crit:'y'};
+for(const k in Q)$('q-'+k).innerHTML=Q[k].map(([v,t])=>`<label><input type="radio" name="${k}" id="${k}-${v}" value="${v}"${S[k]===v?' checked':''}><span>${t}</span></label>`).join('');
+const D='<span class="tag" style="color:var(--dora)">DORA</span>',E='<span class="tag" style="color:var(--eba)">EBA guidelines</span>',C='<span class="tag" style="color:var(--cssf)">CSSF 22/806</span>';
+const draw=()=>{
+ const {firm,lux,svc,crit}=S,todo=[];let h,t;
+ if(firm==='pfs'&&lux==='n'){h='Check question 2';t='PFS is a Luxembourg licence, so the answer to question 2 should be yes.'}
+ else if(firm==='sup'){h='Not directly, but your client will ask';t=`The duty sits with the financial firm. It passes to you through the contract, usually because of ${svc==='tech'?D:E+' or '+C}.`;
+  if(svc==='one')t='One-off work is usually outside these rules. Your client may still ask basic questions.';
+  else{todo.push('Have your security, finance and insurance documents ready','Expect audit rights and an exit plan in the contract','Say which subcontractors you use and where data is kept');if(crit!=='n')todo.push('Allow extra time: your client may have to tell its regulator first')}}
+ else if(svc==='one'){h='Usually none of the three';t='These rules are about ongoing services. Keep a short note of why it was one-off, and check again if it repeats.'}
+ else{
+  if(firm==='pfs'){h='CSSF 22/806';t=`${C} covers both technology and other work for these firms. Check whether another licence in the firm also brings in ${D}.`}
+  else if(svc==='tech'){h='DORA';t=`Technology services go to ${D}, for banks, payment firms, investment firms and fund managers.`+(firm==='fund'?' Very small fund managers can be exempt.':'')}
+  else if(firm==='bank'){h=lux==='y'?'CSSF 22/806, built on the EBA guidelines':'EBA guidelines, through your national regulator';t=lux==='y'?`In Luxembourg, ${C} puts the ${E} into practice for work that is not technology.`:`${E} cover work that is not technology. Your own regulator says how they apply. Some small investment firms are outside them.`}
+  else{h='The fund rules on delegation';t=`The ${E} do not list fund managers. Look at the fund law on delegating work`+(lux==='y'?`, and check the licence, because ${C} covers one type of Luxembourg management company.`:' and your national regulator.')}
+  const c=h.includes('CSSF')||(firm==='pfs');
+  if(crit==='u')todo.push('Settle whether it is critical first, and write down the reason');
+  todo.push('Check the supplier before signing');
+  if(crit!=='n'){if(c)todo.push('Tell the CSSF at least three months before it starts, if critical');else if(svc==='tech')todo.push('Tell the regulator about the plan in good time, if critical');todo.push('Write an exit plan'+(crit==='u'?', if critical':''))}
+  if(firm!=='fund'||svc==='tech')todo.push('Add it to the register');else todo.push('Keep a clear record of the decision');
+  todo.push('Keep watching it, and check again when something changes')}
+ $('res').innerHTML=`<p class="mute" style="margin:0">Start with</p><h2>${h}</h2><p>${t}</p>`+(todo.length?`<h3>What to do</h3><ul>${todo.map(x=>`<li>${x}</li>`).join('')}</ul>`:'')};
+$('f').onchange=e=>{S[e.target.name]=e.target.value;draw()};draw();
+$('rec').innerHTML=[['Supplier','Example Payroll Ltd, Ireland','Who is it, and who owns it?'],['What it does','Runs monthly staff payroll','So anyone can see what stops if it fails'],['Critical?','No. Payroll can be run by hand for two months.','The reason matters as much as the answer'],['Dates','Starts 1 March 2027. Three months to cancel.','How fast could you leave?'],['Personal data','Yes, kept in Ireland','Where is the data, and is it protected?'],['Same group?','No','Group companies are checked too'],['Last checked','10 January 2027, low risk','Is the check still fresh?']].map(r=>`<div><dt>${r[0]}</dt><dd>${r[1]}</dd><dd>${r[2]}</dd></div>`).join('');
+}
+</script>
+</body></html>
